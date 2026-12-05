@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bbr1qtm3yi37y"]
+
+[ext_resource type="Texture2D" uid="uid://840kjkyhubcv" path="res://assets/platform_cell.svg" id="1_tile"]
+
+[resource]
+albedo_texture = ExtResource("1_tile")
+metallic_specular = 0.2
+roughness = 0.9

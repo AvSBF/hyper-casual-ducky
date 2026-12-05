@@ -1,3 +1,164 @@
 [gd_scene format=3 uid="uid://nqn73wktwxf5"]
 
+[ext_resource type="Material" uid="uid://bbr1qtm3yi37y" path="res://materials/platform.tres" id="1_top"]
+[ext_resource type="Material" path="res://materials/platform_side.tres" id="2_side"]
+[ext_resource type="Script" uid="uid://d17rvnj5h38ax" path="res://player_controller.gd" id="3_v1wow"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_platform"]
+material = ExtResource("2_side")
+size = Vector3(0.95, 0.2, 0.95)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_top"]
+material = ExtResource("1_top")
+size = Vector2(0.95, 0.95)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_po0ka"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.5
+
 [node name="GameScene" type="Node3D" unique_id=1104914245]
+
+[node name="Platforms" type="Node3D" parent="." unique_id=2132286076]
+
+[node name="Platform_0_0" type="MeshInstance3D" parent="Platforms" unique_id=263651966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.1, -1.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_0_0" unique_id=1044002491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_0_1" type="MeshInstance3D" parent="Platforms" unique_id=2102894389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.1, -0.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_0_1" unique_id=358263256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_0_2" type="MeshInstance3D" parent="Platforms" unique_id=485939230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.1, 0.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_0_2" unique_id=508389624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_0_3" type="MeshInstance3D" parent="Platforms" unique_id=1753808112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.1, 1.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_0_3" unique_id=1854998180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_1_0" type="MeshInstance3D" parent="Platforms" unique_id=1807963777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.1, -1.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_1_0" unique_id=1529195674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_1_1" type="MeshInstance3D" parent="Platforms" unique_id=163252188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.1, -0.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_1_1" unique_id=1472497937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_1_2" type="MeshInstance3D" parent="Platforms" unique_id=455501824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.1, 0.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_1_2" unique_id=781129941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_1_3" type="MeshInstance3D" parent="Platforms" unique_id=1307626889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.1, 1.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_1_3" unique_id=1016879440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_2_0" type="MeshInstance3D" parent="Platforms" unique_id=1910755771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.1, -1.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_2_0" unique_id=1991829332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_2_1" type="MeshInstance3D" parent="Platforms" unique_id=518783010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.1, -0.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_2_1" unique_id=1236706244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_2_2" type="MeshInstance3D" parent="Platforms" unique_id=2085413922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.1, 0.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_2_2" unique_id=282153491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_2_3" type="MeshInstance3D" parent="Platforms" unique_id=1559269683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.1, 1.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_2_3" unique_id=1681045248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_3_0" type="MeshInstance3D" parent="Platforms" unique_id=1093662898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.1, -1.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_3_0" unique_id=1558858716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_3_1" type="MeshInstance3D" parent="Platforms" unique_id=558255206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.1, -0.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_3_1" unique_id=1356088922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_3_2" type="MeshInstance3D" parent="Platforms" unique_id=1715136012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.1, 0.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_3_2" unique_id=1585818343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_3_3" type="MeshInstance3D" parent="Platforms" unique_id=1117795791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.1, 1.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_3_3" unique_id=832129416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Game Camera" type="Camera3D" parent="." unique_id=289776398]
+transform = Transform3D(0.96507174, -0.21103816, 0.15524016, -0.025332762, 0.5146045, 0.8570534, -0.26075825, -0.83105063, 0.49128407, 0.76125026, 4.3282084, 2.5283623)
+keep_aspect = 0
+projection = 1
+fov = 62.5
+size = 8.438
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=868239743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+script = ExtResource("3_v1wow")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=1116118578]
+mesh = SubResource("CylinderMesh_po0ka")
