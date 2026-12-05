@@ -10,6 +10,10 @@ size = Vector3(0.2, 1, 0.2)
 size = Vector3(0.2, 1, 0.2)
 
 [node name="Enemy" type="RigidBody3D" unique_id=1792458025]
+axis_lock_linear_y = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
 gravity_scale = 0.0
 script = ExtResource("1_4gyqm")
 move_speed = 1.0

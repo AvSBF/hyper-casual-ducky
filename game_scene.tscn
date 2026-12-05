@@ -8,6 +8,8 @@
 [ext_resource type="Material" uid="uid://bum50ef7qxqdo" path="res://materials/target_material.tres" id="6_kdryc"]
 [ext_resource type="Script" uid="uid://bama7oixqimmf" path="res://enemy_spawner.gd" id="7_6e45b"]
 [ext_resource type="Script" uid="uid://diwtnqa6y2yfw" path="res://target_controller.gd" id="7_e35lh"]
+[ext_resource type="Script" uid="uid://dphieo2rqfim1" path="res://round_controller.gd" id="9_miq82"]
+[ext_resource type="PackedScene" uid="uid://c462gyqqbqgvv" path="res://game_ui.tscn" id="9_udeyl"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
 material = ExtResource("5_ground")
@@ -236,13 +238,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 0, 0)
 [node name="Enemy Spawn Location2" type="Node3D" parent="." unique_id=2132700859]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.3000002)
 
-[node name="Enemy Spawner" type="Node" parent="." unique_id=1481525610 node_paths=PackedStringArray("target", "top_spawn_area", "left_spawn_area")]
-script = ExtResource("7_6e45b")
-target = NodePath("../Target")
-top_spawn_area = NodePath("../Enemy Spawn Location2")
-left_spawn_area = NodePath("../Enemy Spawn Location")
-spawn_count_range = Vector2i(1, 3)
-
 [node name="Target" type="Area3D" parent="." unique_id=1681634412 node_paths=PackedStringArray("dont_stand_near_label")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7551346, 0, 1.7551342)
@@ -262,3 +257,16 @@ mesh = SubResource("BoxMesh_o5plq")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.342142, 0)
 text = "DON'T STAND
 NEAR ME"
+
+[node name="Enemy Spawner" type="Node" parent="." unique_id=1481525610 node_paths=PackedStringArray("target", "top_spawn_area", "left_spawn_area")]
+script = ExtResource("7_6e45b")
+target = NodePath("../Target")
+top_spawn_area = NodePath("../Enemy Spawn Location2")
+left_spawn_area = NodePath("../Enemy Spawn Location")
+spawn_count_range = Vector2i(1, 3)
+
+[node name="RoundController" type="Node" parent="." unique_id=547322693]
+script = ExtResource("9_miq82")
+
+[node name="Game UI" parent="." unique_id=1565308505 instance=ExtResource("9_udeyl")]
+unique_name_in_owner = true
