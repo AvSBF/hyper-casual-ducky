@@ -4,6 +4,10 @@ extends CharacterBody3D
 @export var start_position := Vector3(0, 0.25, 0)
 @export var move_speed := 4.0
 @export var swipe_min_distance := 32.0
+@export var knockback_distance := 2.5
+
+var disable_input : bool = false
+var close_to_target_timer : float = 0.0
 
 var _target := Vector3.ZERO
 var _touch_index := -1
@@ -12,11 +16,15 @@ var _touch_start := Vector2.ZERO
 func _ready() -> void:
 	global_position = start_position
 	_target = global_position
+	disable_input = false
 
 func _physics_process(delta: float) -> void:
 	global_position = global_position.move_toward(_target, move_speed * delta)
+	_check_distance(delta)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if disable_input:
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.physical_keycode:
 			KEY_UP, KEY_W:
@@ -49,3 +57,30 @@ func _swipe(delta: Vector2) -> void:
 		_move(Vector3.RIGHT if delta.x > 0.0 else Vector3.LEFT)
 	else:
 		_move(Vector3.FORWARD if delta.y < 0.0 else Vector3.BACK)
+
+func _check_distance(delta: float) -> void:
+	if disable_input:
+		return
+		
+	if global_position.distance_to(%Target.global_position) < 1.5:
+		close_to_target_timer += delta
+	else:
+		close_to_target_timer = 0.0
+		
+	if close_to_target_timer > 3.0:
+		var push_origin := Vector3(2.0, 0.0, 2.0)
+		var shoot_dir : Vector3 = push_origin.direction_to(global_position)
+		shoot_dir.y = 0.0
+		shoot_dir = shoot_dir.normalized()
+		
+		_target = global_position + shoot_dir * knockback_distance
+		
+		close_to_target_timer = 0.0
+		disable_input = true
+		%Target.show_dont_stand_near_label()
+		_return_input()
+
+
+func _return_input() -> void:
+	await get_tree().create_timer(1.0).timeout
+	disable_input = false

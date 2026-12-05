@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c4y0k6lpsyh4y"]
+
+[ext_resource type="Script" uid="uid://c3u0dsuloa04r" path="res://enemy_controller.gd" id="1_4gyqm"]
+[ext_resource type="Material" uid="uid://cakgw8hlvofhw" path="res://materials/enemy.tres" id="1_7k104"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_mmoe8"]
+size = Vector3(0.2, 1, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mmoe8"]
+size = Vector3(0.2, 1, 0.2)
+
+[node name="Enemy" type="RigidBody3D" unique_id=1792458025]
+gravity_scale = 0.0
+script = ExtResource("1_4gyqm")
+move_speed = 1.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=277901736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+material_override = ExtResource("1_7k104")
+mesh = SubResource("BoxMesh_mmoe8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1930873128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9802322e-08, 0.5, 2.9802322e-08)
+shape = SubResource("BoxShape3D_mmoe8")

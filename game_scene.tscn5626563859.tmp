@@ -1,0 +1,232 @@
+[gd_scene format=3 uid="uid://nqn73wktwxf5"]
+
+[ext_resource type="Material" uid="uid://bbr1qtm3yi37y" path="res://materials/platform.tres" id="1_top"]
+[ext_resource type="Material" uid="uid://koper1baenws" path="res://materials/platform_side.tres" id="2_side"]
+[ext_resource type="Script" uid="uid://d17rvnj5h38ax" path="res://player_controller.gd" id="3_v1wow"]
+[ext_resource type="Material" uid="uid://c80nvjan2ounf" path="res://materials/player.tres" id="4_player"]
+[ext_resource type="Material" uid="uid://cecvfmlinoawh" path="res://materials/ground.tres" id="5_ground"]
+[ext_resource type="Script" uid="uid://bama7oixqimmf" path="res://enemy_spawner.gd" id="7_6e45b"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+material = ExtResource("5_ground")
+size = Vector2(40, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_platform"]
+material = ExtResource("2_side")
+size = Vector3(0.95, 0.2, 0.95)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_top"]
+material = ExtResource("1_top")
+size = Vector2(0.95, 0.95)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_po0ka"]
+material = ExtResource("4_player")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.5
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_6e45b"]
+height = 0.5023926
+radius = 0.1
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.243137, 0.588235, 0.882353, 1)
+sky_horizon_color = Color(0.686275, 0.866667, 0.976471, 1)
+ground_bottom_color = Color(0.207843, 0.443137, 0.2, 1)
+ground_horizon_color = Color(0.686275, 0.866667, 0.976471, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.8
+ambient_light_energy = 0.35
+reflected_light_source = 2
+adjustment_enabled = true
+adjustment_contrast = 1.05
+adjustment_saturation = 1.1
+
+[node name="GameScene" type="Node3D" unique_id=1104914245]
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=1225015678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_ground")
+
+[node name="Platforms" type="Node3D" parent="." unique_id=2132286076]
+
+[node name="Platform_0_0" type="MeshInstance3D" parent="Platforms" unique_id=263651966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.1, -1.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_0_0" unique_id=1044002491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_0_1" type="MeshInstance3D" parent="Platforms" unique_id=2102894389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.1, -0.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_0_1" unique_id=358263256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_0_2" type="MeshInstance3D" parent="Platforms" unique_id=485939230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.1, 0.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_0_2" unique_id=508389624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_0_3" type="MeshInstance3D" parent="Platforms" unique_id=1753808112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.1, 1.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_0_3" unique_id=1854998180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_1_0" type="MeshInstance3D" parent="Platforms" unique_id=1807963777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.1, -1.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_1_0" unique_id=1529195674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_1_1" type="MeshInstance3D" parent="Platforms" unique_id=163252188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.1, -0.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_1_1" unique_id=1472497937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_1_2" type="MeshInstance3D" parent="Platforms" unique_id=455501824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.1, 0.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_1_2" unique_id=781129941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_1_3" type="MeshInstance3D" parent="Platforms" unique_id=1307626889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.1, 1.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_1_3" unique_id=1016879440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_2_0" type="MeshInstance3D" parent="Platforms" unique_id=1910755771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.1, -1.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_2_0" unique_id=1991829332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_2_1" type="MeshInstance3D" parent="Platforms" unique_id=518783010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.1, -0.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_2_1" unique_id=1236706244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_2_2" type="MeshInstance3D" parent="Platforms" unique_id=2085413922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.1, 0.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_2_2" unique_id=282153491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_2_3" type="MeshInstance3D" parent="Platforms" unique_id=1559269683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.1, 1.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_2_3" unique_id=1681045248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_3_0" type="MeshInstance3D" parent="Platforms" unique_id=1093662898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.1, -1.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_3_0" unique_id=1558858716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_3_1" type="MeshInstance3D" parent="Platforms" unique_id=558255206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.1, -0.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_3_1" unique_id=1356088922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_3_2" type="MeshInstance3D" parent="Platforms" unique_id=1715136012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.1, 0.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_3_2" unique_id=1585818343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Platform_3_3" type="MeshInstance3D" parent="Platforms" unique_id=1117795791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.1, 1.5)
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Top" type="MeshInstance3D" parent="Platforms/Platform_3_3" unique_id=832129416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101, 0)
+mesh = SubResource("PlaneMesh_top")
+
+[node name="Game Camera" type="Camera3D" parent="." unique_id=289776398]
+transform = Transform3D(0.96507174, -0.21103816, 0.15524016, -0.025332762, 0.5146045, 0.8570534, -0.26075825, -0.83105063, 0.49128407, 0.76125026, 4.3282084, 2.5283623)
+keep_aspect = 0
+projection = 1
+current = true
+fov = 62.5
+size = 8.438
+far = 20.0
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=868239743 groups=["player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+script = ExtResource("3_v1wow")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1116118578]
+mesh = SubResource("CylinderMesh_po0ka")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1111074228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.00031736493, 0)
+shape = SubResource("CylinderShape3D_6e45b")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2078634001]
+environment = SubResource("Environment_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1365603015]
+transform = Transform3D(0.81915206, 0.4055798, -0.4055798, 0, 0.70710677, 0.70710677, 0.57357645, -0.579228, 0.579228, 0, 0, 0)
+light_color = Color(1, 0.960784, 0.870588, 1)
+light_energy = 2.0
+shadow_enabled = true
+directional_shadow_max_distance = 20.0
+
+[node name="Fill" type="DirectionalLight3D" parent="." unique_id=1921540462]
+transform = Transform3D(-0.81915206, -0.1961747, 0.53898555, 0, 0.9396926, 0.34202012, -0.57357645, 0.28016648, -0.76975113, 0, 0, 0)
+light_color = Color(0.709804, 0.847059, 1, 1)
+light_energy = 0.35
+sky_mode = 1
+
+[node name="Enemy Spawn Location" type="Node3D" parent="." unique_id=1015748399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 0, 0)
+
+[node name="Enemy Spawn Location2" type="Node3D" parent="." unique_id=2132700859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.3000002)
+
+[node name="Enemy Spawner" type="Node" parent="." unique_id=1481525610]
+script = ExtResource("7_6e45b")
