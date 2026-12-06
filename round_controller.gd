@@ -1,10 +1,91 @@
 extends Node
+class_name RoundController
 
-var time_survived: float
+enum State { MENU, PLAYING, ENDING, GAME_OVER }
+
+var time_survived: float = 0.0
+var enemies_destroyed: int = 0
+var state: State = State.MENU
+
+@onready var labels_controller : LabelsController = %"Game UI"
+@onready var spawner : Node = get_parent().get_node("Enemy Spawner")
+@onready var target : TargetController = get_parent().get_node("Target")
+@onready var player : CharacterBody3D = get_parent().get_node("Player")
+@onready var camera : Camera3D = get_parent().get_node("Game Camera")
+
+var _runs : Array = []
+var _camera_transform : Transform3D
+var _camera_size : float
 
 func _ready() -> void:
-	time_survived = 0
+	_runs = Records.load_runs()
+	_camera_transform = camera.transform
+	_camera_size = camera.size
+	target.enemy_reached.connect(_on_enemy_reached)
+	labels_controller.play_pressed.connect(_start_game)
+	labels_controller.restart_pressed.connect(_start_game)
+	labels_controller.menu_pressed.connect(_enter_menu)
+	_enter_menu.call_deferred()
 
 func _physics_process(delta: float) -> void:
+	if state != State.PLAYING:
+		return
 	time_survived += delta
-	%"Game UI".get_child(0).set_time(time_survived)
+	labels_controller.set_time_survived(time_survived)
+
+func _enter_menu() -> void:
+	state = State.MENU
+	player.disable_input = true
+	spawner.stop_spawning()
+	spawner.clear_enemies()
+	camera.transform = _camera_transform
+	camera.size = _camera_size
+	labels_controller.reset_overlays()
+	labels_controller.set_hud_visible(false)
+	labels_controller.show_menu(Records.best_time(_runs), _runs)
+
+func _start_game() -> void:
+	state = State.PLAYING
+	time_survived = 0.0
+	enemies_destroyed = 0
+	player.reset()
+	camera.transform = _camera_transform
+	camera.size = _camera_size
+	labels_controller.reset_overlays()
+	labels_controller.hide_menu()
+	labels_controller.set_hud_visible(true)
+	labels_controller.set_time_survived(0)
+	labels_controller.set_enemies_destroyed(0)
+	spawner.clear_enemies()
+	spawner.start_spawning()
+
+func _on_enemy_destroyed() -> void:
+	if state != State.PLAYING:
+		return
+	enemies_destroyed += 1
+	labels_controller.set_enemies_destroyed(enemies_destroyed)
+
+func _on_enemy_reached(enemy: Node3D) -> void:
+	if state != State.PLAYING:
+		return
+	state = State.ENDING
+	player.disable_input = true
+	spawner.stop_spawning()
+	spawner.clear_enemies(enemy)
+	_zoom_camera_to(enemy)
+	await get_tree().create_timer(2.0).timeout
+	await labels_controller.fade_to_black(0.5)
+
+	var best := maxf(Records.best_time(_runs), time_survived)
+	var rank := Records.rank_for(_runs, time_survived)
+	_runs.append({"time": time_survived, "kills": enemies_destroyed})
+	Records.save_runs(_runs)
+
+	labels_controller.show_game_over(enemies_destroyed, time_survived, best, rank)
+	state = State.GAME_OVER
+
+func _zoom_camera_to(enemy: Node3D) -> void:
+	var offset := Vector3(enemy.global_position.x, 0.0, enemy.global_position.z)
+	var tween := create_tween().set_parallel(true)
+	tween.tween_property(camera, "global_position", camera.global_position + offset, 0.6)
+	tween.tween_property(camera, "size", 3.0, 0.6)

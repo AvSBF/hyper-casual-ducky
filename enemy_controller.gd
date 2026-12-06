@@ -1,6 +1,8 @@
 extends RigidBody3D
 class_name EnemyController
 
+signal enemy_destroyed
+
 @export var move_speed : float = 3.0
 
 var target : Node3D = null
@@ -33,4 +35,5 @@ func _physics_process(_delta: float) -> void:
 func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("player"):
 		print("Враг столкнулся с игроком!")
+		enemy_destroyed.emit()
 		queue_free()

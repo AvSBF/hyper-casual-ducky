@@ -15,7 +15,8 @@ func steps(n: int) -> void:
 func _ready() -> void:
 	var scene: Node = load("res://game_scene.tscn").instantiate()
 	add_child(scene)
-	p = scene.get_node("CharacterBody3D")
+	p = scene.get_node("Player")
+	p.button_press_delay = 0.0
 	var start_rot := p.global_rotation
 
 	check("start_position", p.global_position.is_equal_approx(Vector3(0, 0.25, 0)))
@@ -69,6 +70,14 @@ func _ready() -> void:
 	var before := p.global_position
 	p._physics_process(1.0)
 	check("no drift past limit", p.global_position.is_equal_approx(before))
+
+	p.button_press_delay = 0.3
+	p.reset()
+	p._move(Vector3.FORWARD)
+	steps(1)
+	p._move(Vector3.LEFT)
+	steps(600)
+	check("input delay blocks rapid turn", p.global_position.is_equal_approx(Vector3(0, 0.25, -1.9)))
 
 	print("RESULT ", "FAILED" if failed else "OK")
 	get_tree().quit(1 if failed else 0)

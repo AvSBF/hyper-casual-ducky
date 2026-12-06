@@ -5,6 +5,7 @@ extends CharacterBody3D
 @export var move_speed := 4.0
 @export var swipe_min_distance := 32.0
 @export var knockback_distance := 2.5
+@export var button_press_delay := 0.3
 
 var disable_input : bool = false
 var close_to_target_timer : float = 0.0
@@ -13,12 +14,20 @@ var _target := Vector3.ZERO
 var _touch_index := -1
 var _touch_start := Vector2.ZERO
 
+var _input_delay_left := 0.0
+
 func _ready() -> void:
+	reset()
+
+func reset() -> void:
 	global_position = start_position
-	_target = global_position
+	_target = start_position
+	close_to_target_timer = 0.0
 	disable_input = false
+	_input_delay_left = 0.0
 
 func _physics_process(delta: float) -> void:
+	_input_delay_left = maxf(_input_delay_left - delta, 0.0)
 	global_position = global_position.move_toward(_target, move_speed * delta)
 	_check_distance(delta)
 
@@ -44,6 +53,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			_swipe(event.position - _touch_start)
 
 func _move(direction: Vector3) -> void:
+	if _input_delay_left > 0.0:
+		return
+	_input_delay_left = button_press_delay
 	_target = global_position
 	if direction.x != 0.0:
 		_target.x = direction.x * offset_limit

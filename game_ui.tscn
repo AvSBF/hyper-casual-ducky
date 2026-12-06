@@ -1,19 +1,26 @@
 [gd_scene format=3 uid="uid://c462gyqqbqgvv"]
 
-[ext_resource type="Script" uid="uid://de41u46vxss2h" path="res://time_survived_label.gd" id="1_ue6oa"]
+[ext_resource type="Script" uid="uid://o8gwxrsnw4j4" path="res://labels_controller.gd" id="1_oaw30"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_mmoe8"]
-font_size = 27
-
-[node name="Game UI" type="Control" unique_id=1565308505]
+[node name="Game UI" type="Control" unique_id=397580460]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_oaw30")
 
-[node name="Time Survived Label" type="Label" parent="." unique_id=741762731]
+[node name="HUD" type="Control" parent="." unique_id=1448215468]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Time Survived Label" type="Label" parent="HUD" unique_id=125538934]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -26,8 +33,220 @@ offset_right = 152.0
 offset_bottom = -19.0
 grow_horizontal = 2
 grow_vertical = 0
-text = "Time survived: 00s 00m"
-label_settings = SubResource("LabelSettings_mmoe8")
+theme_override_font_sizes/font_size = 27
+text = "Time Survived: 00:00"
 horizontal_alignment = 1
 vertical_alignment = 2
-script = ExtResource("1_ue6oa")
+
+[node name="Enemies Destroyed" type="Label" parent="HUD" unique_id=154631656]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -99.0
+offset_top = -89.0
+offset_right = 99.0
+offset_bottom = -59.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 21
+text = "Enemies Destroyed : 0"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Menu" type="Control" parent="." unique_id=1401125587]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Menu" unique_id=415686668]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0313726, 0.0627451, 0.0313726, 0.65)
+
+[node name="Center" type="CenterContainer" parent="Menu" unique_id=732604655]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Menu/Center" unique_id=427071401]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="Menu/Center/VBox" unique_id=194342663]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "DUCKY"
+horizontal_alignment = 1
+
+[node name="Best" type="Label" parent="Menu/Center/VBox" unique_id=116639808]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Best time: 00:00"
+horizontal_alignment = 1
+
+[node name="Play" type="Button" parent="Menu/Center/VBox" unique_id=402496553]
+custom_minimum_size = Vector2(240, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Play"
+
+[node name="Buttons" type="HBoxContainer" parent="Menu/Center/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Leaderboard" type="Button" parent="Menu/Center/VBox/Buttons"]
+custom_minimum_size = Vector2(190, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Leaderboard"
+
+[node name="History" type="Button" parent="Menu/Center/VBox/Buttons"]
+custom_minimum_size = Vector2(190, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "History"
+
+[node name="List Screen" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="List Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0313726, 0.0627451, 0.0313726, 0.82)
+
+[node name="Margin" type="MarginContainer" parent="List Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 36
+
+[node name="VBox" type="VBoxContainer" parent="List Screen/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="List Screen/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "LEADERBOARD"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="List Screen/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="List Screen/Margin/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Back" type="Button" parent="List Screen/Margin/VBox"]
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "Back"
+
+[node name="Fade" type="ColorRect" parent="." unique_id=933134498]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="GameOver" type="Control" parent="." unique_id=165114646]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Center" type="CenterContainer" parent="GameOver" unique_id=1735935500]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="GameOver/Center" unique_id=1292475927]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Kills" type="Label" parent="GameOver/Center/VBox" unique_id=145056094]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Kills: 0"
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="GameOver/Center/VBox" unique_id=2005538692]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Time: 00:00"
+horizontal_alignment = 1
+
+[node name="Best" type="Label" parent="GameOver/Center/VBox" unique_id=192968776]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Best: 00:00"
+horizontal_alignment = 1
+
+[node name="Rank" type="Label" parent="GameOver/Center/VBox" unique_id=702573627]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "This run is your 1st best"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="GameOver/Center/VBox" unique_id=924814684]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="PlayAgain" type="Button" parent="GameOver/Center/VBox/Buttons" unique_id=409479402]
+custom_minimum_size = Vector2(200, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Play Again"
+
+[node name="Menu" type="Button" parent="GameOver/Center/VBox/Buttons" unique_id=1349697665]
+custom_minimum_size = Vector2(200, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Menu"
