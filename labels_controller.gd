@@ -29,6 +29,7 @@ var _runs : Array = []
 
 @onready var menu : Control = $Menu
 @onready var menu_best_label : Label = $Menu/Center/VBox/Best
+@onready var hint_label : Label = $Menu/Hint
 @onready var play_button : Button = $Menu/Center/VBox/Play
 @onready var leaderboard_button : Button = $Menu/Center/VBox/Buttons/Leaderboard
 @onready var history_button : Button = $Menu/Center/VBox/Buttons/History
@@ -62,6 +63,19 @@ func _ready() -> void:
 	game_over.visible = false
 	list_screen.visible = false
 	fade.modulate = Color(1, 1, 1, 0)
+	_refresh_input_hint()
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		hint_label.text = "WASD - move"
+	elif event is InputEventScreenTouch and event.pressed:
+		hint_label.text = "Swipe - move"
+
+
+func _refresh_input_hint() -> void:
+	var mobile := OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")
+	hint_label.text = "Swipe - move" if mobile else "WASD - move"
 
 
 func set_time_survived(time: float) -> void:

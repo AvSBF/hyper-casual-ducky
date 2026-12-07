@@ -10,6 +10,8 @@ extends CharacterBody3D
 var disable_input : bool = false
 var close_to_target_timer : float = 0.0
 
+@onready var target_zone : TargetController = %Target
+
 var _target := Vector3.ZERO
 var _touch_index := -1
 var _touch_start := Vector2.ZERO
@@ -71,10 +73,12 @@ func _swipe(delta: Vector2) -> void:
 		_move(Vector3.FORWARD if delta.y < 0.0 else Vector3.BACK)
 
 func _check_distance(delta: float) -> void:
+	var target_distance := global_position.distance_to(target_zone.global_position)
+	target_zone.update_near_circle(global_position)
 	if disable_input:
 		return
 		
-	if global_position.distance_to(%Target.global_position) < 1.5:
+	if target_distance < target_zone.near_radius:
 		close_to_target_timer += delta
 	else:
 		close_to_target_timer = 0.0
@@ -89,7 +93,7 @@ func _check_distance(delta: float) -> void:
 		
 		close_to_target_timer = 0.0
 		disable_input = true
-		%Target.show_dont_stand_near_label()
+		target_zone.show_dont_stand_near_label()
 		_return_input()
 
 

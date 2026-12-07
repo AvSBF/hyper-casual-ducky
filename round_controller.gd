@@ -38,6 +38,7 @@ func _enter_menu() -> void:
 	player.disable_input = true
 	spawner.stop_spawning()
 	spawner.clear_enemies()
+	target.reset_target()
 	camera.transform = _camera_transform
 	camera.size = _camera_size
 	labels_controller.reset_overlays()
@@ -49,6 +50,7 @@ func _start_game() -> void:
 	time_survived = 0.0
 	enemies_destroyed = 0
 	player.reset()
+	target.reset_target()
 	camera.transform = _camera_transform
 	camera.size = _camera_size
 	labels_controller.reset_overlays()
@@ -72,8 +74,9 @@ func _on_enemy_reached(enemy: Node3D) -> void:
 	player.disable_input = true
 	spawner.stop_spawning()
 	spawner.clear_enemies(enemy)
-	_zoom_camera_to(enemy)
-	await get_tree().create_timer(2.0).timeout
+	await _zoom_camera_to(enemy).finished
+	target.play_death()
+	await get_tree().create_timer(1.4).timeout
 	await labels_controller.fade_to_black(0.5)
 
 	var best := maxf(Records.best_time(_runs), time_survived)
@@ -84,8 +87,9 @@ func _on_enemy_reached(enemy: Node3D) -> void:
 	labels_controller.show_game_over(enemies_destroyed, time_survived, best, rank)
 	state = State.GAME_OVER
 
-func _zoom_camera_to(enemy: Node3D) -> void:
+func _zoom_camera_to(enemy: Node3D) -> Tween:
 	var offset := Vector3(enemy.global_position.x, 0.0, enemy.global_position.z)
 	var tween := create_tween().set_parallel(true)
 	tween.tween_property(camera, "global_position", camera.global_position + offset, 0.6)
 	tween.tween_property(camera, "size", 3.0, 0.6)
+	return tween
