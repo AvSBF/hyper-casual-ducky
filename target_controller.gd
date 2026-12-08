@@ -67,6 +67,7 @@ func play_death() -> void:
 func _finish_death() -> void:
 	if not is_inside_tree() or not _dying:
 		return
+	Audio.play_target_death()
 	_spawn_debris()
 	target_mesh.visible = false
 

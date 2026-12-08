@@ -2,6 +2,7 @@ extends RefCounted
 class_name Records
 
 const FILE_PATH := "user://records.json"
+const TUTORIAL_PATH := "user://tutorial_done"
 
 
 static func load_runs() -> Array:
@@ -45,3 +46,13 @@ static func rank_for(runs: Array, time: float) -> int:
 		if float(run.get("time", 0.0)) > time:
 			better += 1
 	return better + 1
+
+
+static func tutorial_done() -> bool:
+	return FileAccess.file_exists(TUTORIAL_PATH)
+
+
+static func mark_tutorial_done() -> void:
+	var file := FileAccess.open(TUTORIAL_PATH, FileAccess.WRITE)
+	if file:
+		file.store_string("1")

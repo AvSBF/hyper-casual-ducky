@@ -27,13 +27,15 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -152.0
-offset_top = -56.0
-offset_right = 152.0
-offset_bottom = -19.0
+offset_left = -280.0
+offset_top = -94.0
+offset_right = 280.0
+offset_bottom = -38.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_font_sizes/font_size = 27
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 42
 text = "Time Survived: 00:00"
 horizontal_alignment = 1
 vertical_alignment = 2
@@ -45,13 +47,15 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -99.0
-offset_top = -89.0
-offset_right = 99.0
-offset_bottom = -59.0
+offset_left = -250.0
+offset_top = -150.0
+offset_right = 250.0
+offset_bottom = -100.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_font_sizes/font_size = 21
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 32
 text = "Enemies Destroyed : 0"
 horizontal_alignment = 1
 vertical_alignment = 2
@@ -88,20 +92,20 @@ alignment = 1
 
 [node name="Title" type="Label" parent="Menu/Center/VBox" unique_id=194342663]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "DUCKY"
+theme_override_font_sizes/font_size = 64
+text = "ZERO RUSH POINT"
 horizontal_alignment = 1
 
 [node name="Best" type="Label" parent="Menu/Center/VBox" unique_id=116639808]
 layout_mode = 2
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 34
 text = "Best time: 00:00"
 horizontal_alignment = 1
 
 [node name="Play" type="Button" parent="Menu/Center/VBox" unique_id=402496553]
-custom_minimum_size = Vector2(240, 52)
+custom_minimum_size = Vector2(360, 84)
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 36
 text = "Play"
 
 [node name="Buttons" type="HBoxContainer" parent="Menu/Center/VBox"]
@@ -110,15 +114,15 @@ theme_override_constants/separation = 16
 alignment = 1
 
 [node name="Leaderboard" type="Button" parent="Menu/Center/VBox/Buttons"]
-custom_minimum_size = Vector2(190, 46)
+custom_minimum_size = Vector2(280, 70)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 30
 text = "Leaderboard"
 
 [node name="History" type="Button" parent="Menu/Center/VBox/Buttons"]
-custom_minimum_size = Vector2(190, 46)
+custom_minimum_size = Vector2(280, 70)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 30
 text = "History"
 
 [node name="Hint" type="Label" parent="Menu"]
@@ -222,30 +226,30 @@ grow_vertical = 2
 
 [node name="VBox" type="VBoxContainer" parent="GameOver/Center" unique_id=1292475927]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 24
 alignment = 1
 
 [node name="Kills" type="Label" parent="GameOver/Center/VBox" unique_id=145056094]
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 48
 text = "Kills: 0"
 horizontal_alignment = 1
 
 [node name="Time" type="Label" parent="GameOver/Center/VBox" unique_id=2005538692]
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 48
 text = "Time: 00:00"
 horizontal_alignment = 1
 
 [node name="Best" type="Label" parent="GameOver/Center/VBox" unique_id=192968776]
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 48
 text = "Best: 00:00"
 horizontal_alignment = 1
 
 [node name="Rank" type="Label" parent="GameOver/Center/VBox" unique_id=702573627]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 32
 text = "This run is your 1st best"
 horizontal_alignment = 1
 
@@ -255,13 +259,49 @@ theme_override_constants/separation = 16
 alignment = 1
 
 [node name="PlayAgain" type="Button" parent="GameOver/Center/VBox/Buttons" unique_id=409479402]
-custom_minimum_size = Vector2(200, 52)
+custom_minimum_size = Vector2(300, 76)
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 32
 text = "Play Again"
 
 [node name="Menu" type="Button" parent="GameOver/Center/VBox/Buttons" unique_id=1349697665]
-custom_minimum_size = Vector2(200, 52)
+custom_minimum_size = Vector2(300, 76)
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 32
 text = "Menu"
+
+[node name="Tutorial" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -320.0
+offset_top = 56.0
+offset_right = 320.0
+offset_bottom = 110.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.94902, 0.556863, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 34
+text = "MOVE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Praise" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+offset_top = 170.0
+offset_bottom = 258.0
+pivot_offset = Vector2(576, 44)
+theme_override_colors/font_color = Color(1, 0.94902, 0.556863, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.1, 0.05, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 58
+text = "GOOD JOB!"
+horizontal_alignment = 1
+vertical_alignment = 1

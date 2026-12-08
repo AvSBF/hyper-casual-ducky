@@ -20,6 +20,7 @@ const RANK_COLORS := [
 const ROW_BG := Color(0.09, 0.13, 0.09, 0.85)
 const ROW_TEXT := Color(0.95, 0.97, 0.95)
 const RANK_TEXT := Color(0.08, 0.08, 0.08)
+const PRAISE := ["GOOD JOB!", "NICE!", "GREAT!", "AWESOME!", "KEEP GOING!"]
 
 var _runs : Array = []
 
@@ -41,6 +42,8 @@ var _runs : Array = []
 @onready var list_back_button : Button = $"List Screen/Margin/VBox/Back"
 
 @onready var fade : ColorRect = $Fade
+@onready var tutorial_label : Label = $Tutorial
+@onready var praise_label : Label = $Praise
 
 @onready var game_over : Control = $GameOver
 @onready var kills_label : Label = $GameOver/Center/VBox/Kills
@@ -58,10 +61,14 @@ func _ready() -> void:
 	leaderboard_button.pressed.connect(_open_leaderboard)
 	history_button.pressed.connect(_open_history)
 	list_back_button.pressed.connect(_close_list)
+	for button in [play_button, play_again_button, menu_button, leaderboard_button, history_button, list_back_button]:
+		button.pressed.connect(Audio.play_click)
 	set_time_survived(0)
 	set_enemies_destroyed(0)
 	game_over.visible = false
 	list_screen.visible = false
+	tutorial_label.visible = false
+	praise_label.visible = false
 	fade.modulate = Color(1, 1, 1, 0)
 	_refresh_input_hint()
 
@@ -106,7 +113,40 @@ func set_hud_visible(visible_state: bool) -> void:
 
 func reset_overlays() -> void:
 	game_over.visible = false
+	praise_label.visible = false
 	fade.modulate = Color(1, 1, 1, 0)
+	hide_tutorial()
+
+
+func show_praise(kills: int) -> void:
+	praise_label.text = PRAISE[(kills - 1) % PRAISE.size()]
+	praise_label.visible = true
+	praise_label.scale = Vector2(0.5, 0.5)
+	praise_label.rotation = deg_to_rad(-12.0)
+	praise_label.modulate = Color(1, 1, 1, 0)
+	var tween := create_tween().set_parallel(true)
+	tween.tween_property(praise_label, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(praise_label, "rotation", deg_to_rad(5.0), 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(praise_label, "modulate:a", 1.0, 0.12)
+	await get_tree().create_timer(0.65).timeout
+	var fade_tween := create_tween().set_parallel(true)
+	fade_tween.tween_property(praise_label, "modulate:a", 0.0, 0.24)
+	fade_tween.tween_property(praise_label, "scale", Vector2.ONE * 1.15, 0.24)
+	await fade_tween.finished
+	praise_label.visible = false
+
+
+func move_hint_text() -> String:
+	return hint_label.text
+
+
+func show_tutorial(text: String) -> void:
+	tutorial_label.text = text
+	tutorial_label.visible = true
+
+
+func hide_tutorial() -> void:
+	tutorial_label.visible = false
 
 
 func fade_to_black(duration: float) -> void:
