@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://diwtnqa6y2yfw" path="res://target_controller.gd" id="7_e35lh"]
 [ext_resource type="Script" uid="uid://dphieo2rqfim1" path="res://round_controller.gd" id="9_miq82"]
 [ext_resource type="PackedScene" uid="uid://c462gyqqbqgvv" path="res://game_ui.tscn" id="9_udeyl"]
-[ext_resource type="ArrayMesh" path="res://assets/near_circle_quarter.obj" id="10_near"]
+[ext_resource type="ArrayMesh" uid="uid://dar5sacbqgnyu" path="res://assets/near_circle_quarter.obj" id="10_near"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
 material = ExtResource("5_ground")
@@ -207,7 +207,7 @@ keep_aspect = 0
 projection = 1
 current = true
 fov = 62.5
-size = 6.6
+size = 8.666
 far = 20.0
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=868239743 groups=["player"]]
